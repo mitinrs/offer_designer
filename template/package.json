@@ -1,0 +1,20 @@
+{
+  "name": "kp-generator",
+  "version": "1.0.0",
+  "description": "Генератор PDF коммерческих предложений",
+  "main": "generate-pdf.js",
+  "scripts": {
+    "generate": "node generate-pdf.js",
+    "list-vars": "node generate-pdf.js --list-vars",
+    "validate": "node generate-pdf.js --validate"
+  },
+  "bin": {
+    "kp-pdf": "./generate-pdf.js"
+  },
+  "dependencies": {
+    "puppeteer": "^23.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

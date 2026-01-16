@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Коммерческое предложение — [Тема предложения]</title>
+    <style>
+        /* ===== НАСТРОЙКИ СТРАНИЦЫ ===== */
+        @page {
+            size: A4;
+            margin: 20mm 15mm 25mm 15mm;
+
+            @bottom-center {
+                content: "ООО «Лайм»  •  " counter(page);
+                font-family: 'Segoe UI', Arial, sans-serif;
+                font-size: 10px;
+                color: #666;
+            }
+        }
+
+        @page:first {
+            margin: 0;
+            @bottom-center { content: none; }
+        }
+
+        /* ===== БАЗОВЫЕ СТИЛИ ===== */
+        :root {
+            --primary: #0072CE;
+            --primary-dark: #005ba1;
+            --text: #333;
+            --text-light: #666;
+            --bg-light: #f5f9fc;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        /* ===== ТИТУЛЬНАЯ СТРАНИЦА ===== */
+        .cover {
+            width: 210mm;
+            height: 297mm;
+            display: flex;
+            flex-direction: column;
+            page-break-after: always;
+        }
+
+        .cover-image {
+            flex: 1;
+            /* ВАЖНО: укажи абсолютный путь к изображению через file:// */
+            background-image: url('file:///Users/mitinrs/_git/claude/КП для НВМ/template/default.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .cover-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(
+                to top,
+                rgba(0,114,206,1) 0%,
+                rgba(0,114,206,0.7) 30%,
+                rgba(0,114,206,0.3) 60%,
+                transparent 100%
+            );
+        }
+
+        .cover-content {
+            background: var(--primary);
+            color: #fff;
+            padding: 40px 50px;
+            min-height: 40%;
+        }
+
+        .cover-title {
+            font-size: 32pt;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .cover-subtitle {
+            font-size: 14pt;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .cover-divider {
+            width: 50px;
+            height: 3px;
+            background: #fff;
+            margin-bottom: 25px;
+        }
+
+        .cover-meta {
+            font-size: 11pt;
+        }
+
+        .cover-meta-item {
+            margin-bottom: 5px;
+        }
+
+        .cover-meta-label {
+            opacity: 0.8;
+        }
+
+        /* ===== КОНТЕНТ ===== */
+        .content {
+            padding: 0;
+        }
+
+        /* ===== ЗАГОЛОВКИ ===== */
+        h2 {
+            font-size: 13pt;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0 10px 0;
+        }
+
+        h3 {
+            font-size: 11pt;
+            font-weight: 600;
+            color: var(--text);
+            margin: 15px 0 8px 0;
+        }
+
+        /* ===== ТЕКСТ ===== */
+        p {
+            margin-bottom: 10px;
+        }
+
+        /* Блок: lead — вводный текст */
+        .lead {
+            font-size: 11pt;
+            color: var(--text-light);
+            padding: 12px 15px;
+            background: var(--bg-light);
+            border-left: 3px solid var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* ===== СПИСКИ ===== */
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        /* ===== ТАБЛИЦЫ ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10pt;
+        }
+
+        th {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        /* Блок: highlight — акцентный блок */
+        .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            padding: 20px 25px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .highlight strong {
+            color: #fff;
+        }
+
+        .highlight p {
+            margin: 0;
+        }
+
+        .highlight p + p {
+            margin-top: 8px;
+        }
+
+        /* Блок: stage — этапы работ */
+        .stage {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 0 6px 6px 0;
+            padding: 15px 18px;
+            margin: 12px 0;
+        }
+
+        .stage h3 {
+            color: var(--primary);
+            margin: 0 0 10px 0;
+        }
+
+        .stage ul {
+            margin: 0;
+        }
+
+        /* Блок: card — карточка */
+        .card {
+            background: var(--bg-light);
+            border-radius: 6px;
+            padding: 15px 18px;
+            margin: 12px 0;
+        }
+
+        /* Блок: grid-2 — две колонки */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        /* Блок: quote — цитата */
+        .quote {
+            border-left: 3px solid var(--primary);
+            padding-left: 15px;
+            margin: 15px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        /* ===== УТИЛИТЫ ===== */
+        .no-break {
+            page-break-inside: avoid;
+        }
+
+        strong {
+            font-weight: 600;
+        }
+
+        /* ===== ПЕЧАТЬ ===== */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .cover {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== ТИТУЛЬНАЯ СТРАНИЦА ==================== -->
+<div class="cover">
+    <div class="cover-image"></div>
+    <div class="cover-content">
+        <h1 class="cover-title">КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ</h1>
+        <p class="cover-subtitle">Подзаголовок: описание сути предложения</p>
+        <div class="cover-divider"></div>
+        <div class="cover-meta">
+            <div class="cover-meta-item"><span class="cover-meta-label">Исполнитель:</span> ООО «Лайм»</div>
+            <div class="cover-meta-item"><span class="cover-meta-label">Контакт:</span> ФИО контактного лица</div>
+            <div class="cover-meta-item"><span class="cover-meta-label">Телефон:</span> +7-XXX-XXX-XX-XX</div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+<!-- ВАЖНО: весь контент в едином блоке, браузер сам разбивает на страницы -->
+<div class="content">
+
+    <!-- Блок: lead — вводный текст (1 раз в начале) -->
+    <p class="lead">Вводный текст, который задаёт контекст и показывает понимание ситуации клиента. 2-3 предложения.</p>
+
+    <h2>Раздел 1: Описание ситуации</h2>
+
+    <p>Обычный текст абзаца. Большая часть документа — это обычные абзацы без блоков.</p>
+
+    <p>Ещё один абзац. Списки также без блоков:</p>
+    <ul>
+        <li>Пункт списка</li>
+        <li>Ещё пункт</li>
+        <li>И ещё</li>
+    </ul>
+
+    <h2>Раздел 2: Таблица</h2>
+
+    <!-- Блок: table — таблица -->
+    <table>
+        <thead>
+            <tr>
+                <th>Колонка 1</th>
+                <th>Колонка 2</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Данные</td>
+                <td>Данные</td>
+            </tr>
+            <tr>
+                <td>Данные</td>
+                <td>Данные</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Раздел 3: Этапы работ</h2>
+
+    <!-- Блок: stage — этапы (добавляй no-break чтобы не разрезалось) -->
+    <div class="stage no-break">
+        <h3>Этап 1 — Название этапа</h3>
+        <ul>
+            <li>Задача 1</li>
+            <li>Задача 2</li>
+            <li>Задача 3</li>
+        </ul>
+    </div>
+
+    <div class="stage no-break">
+        <h3>Этап 2 — Название этапа</h3>
+        <ul>
+            <li>Задача 1</li>
+            <li>Задача 2</li>
+        </ul>
+    </div>
+
+    <h2>Раздел 4: Стоимость</h2>
+
+    <!-- Блок: highlight — акцентный блок (1-2 раза за документ) -->
+    <div class="highlight no-break">
+        <p><strong>Стоимость: X XXX XXX рублей</strong></p>
+        <p>Дополнительная информация об условиях</p>
+    </div>
+
+    <h2>Следующий шаг</h2>
+
+    <p>Призыв к действию и контакты.</p>
+
+    <p><strong>Контакты:</strong><br>
+    ФИО<br>
+    +7-XXX-XXX-XX-XX<br>
+    ООО «Лайм»</p>
+
+</div>
+
+</body>
+</html>
