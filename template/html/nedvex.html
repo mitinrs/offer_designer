@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Эталон стиля: Nedvex (премиум, чередующиеся фоны)</title>
+    <style>
+        /* ===== ШРИФТЫ ===== */
+        /*
+            СТИЛЬ: два шрифтовых стека из оригинального CSS Nedvex:
+            - Заголовки секций (h1, h2): century-gothic, sans-serif (font-weight: normal/400)
+            - Текст, навигация, подписи: "Gotham Pro", Arial, sans-serif
+            Century Gothic доступен на macOS. Gotham Pro — коммерческий, fallback на Arial.
+        */
+
+        /* ===== НАСТРОЙКИ СТРАНИЦЫ ===== */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        /* ===== ПЕРЕМЕННЫЕ ===== */
+        :root {
+            /* Фоны */
+            --bg-white: #FFFFFF;
+            --bg-light: #F5F5F5;
+            --bg-dark: #2C2C2C;
+            --bg-navy: #102948;
+
+            /* Акценты */
+            --primary: #CCA55E;          /* Золотой (бейджи, декор) */
+            --primary-dark: #B8923F;     /* Тёмное золото */
+            --accent: #DE5F31;           /* Оранжевый (CTA, highlight) */
+            --accent-dark: #C24E25;      /* Тёмный оранжевый */
+
+            /* Текст — светлый фон */
+            --text: #2C2C2C;
+            --text-heading: #181818;     /* Заголовки навигации, подписи */
+            --text-secondary: #555555;
+            --text-muted: #828282;       /* Точный цвет из CSS Nedvex */
+
+            /* Текст — тёмный фон */
+            --text-on-dark: #FFFFFF;
+            --text-on-dark-secondary: rgba(255, 255, 255, 0.72);
+            --text-on-dark-muted: rgba(255, 255, 255, 0.44);
+
+            /* Границы */
+            --border-light: #E0E0E0;
+            --border-dark: rgba(255, 255, 255, 0.15);
+            --line: #2C2C2C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Gotham Pro', 'Century Gothic', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg-white);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* ===== СТРАНИЦА ===== */
+        /*
+            СТИЛЬ: постраничная вёрстка с чередованием фонов.
+            Каждая страница — <div class="page"> с модификатором фона:
+            .page-white, .page-light, .page-dark
+        */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 0;
+            position: relative;
+            page-break-after: always;
+            overflow: hidden;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        /* Фоны страниц */
+        .page-white { background: var(--bg-white); }
+        .page-light { background: var(--bg-light); }
+        .page-dark  { background: var(--bg-dark); color: var(--text-on-dark); }
+
+        /* Верхняя тонкая линия */
+        .page-header {
+            height: 3px;
+            background: var(--primary);
+            width: 100%;
+        }
+
+        .page-dark .page-header {
+            background: var(--primary);
+        }
+
+        .page-body {
+            padding: 18mm 20mm 24mm 20mm;
+        }
+
+        /* Нижний колонтитул */
+        .page-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 20mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 7.5pt;
+            letter-spacing: 0.3px;
+        }
+
+        .page-white .page-footer,
+        .page-light .page-footer {
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+        }
+
+        .page-dark .page-footer {
+            border-top: 1px solid var(--border-dark);
+            color: var(--text-on-dark-muted);
+        }
+
+        .page-footer-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .page-footer-dot {
+            color: var(--primary);
+        }
+
+        /* ===== ТИТУЛЬНАЯ СТРАНИЦА ===== */
+        /*
+            СТИЛЬ: тёмный фон (#2C2C2C), белый логотип сверху, крупный заголовок,
+            тонкая золотая линия, информационные карточки внизу. Премиальный, лаконичный.
+        */
+        .cover {
+            width: 210mm;
+            height: 297mm;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            page-break-after: always;
+            color: var(--text-on-dark);
+        }
+
+        .cover-top-line {
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .cover-body {
+            flex: 1;
+            padding: 28mm 24mm 20mm 24mm;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cover-logo {
+            margin-bottom: 55px;
+        }
+
+        .cover-logo img {
+            height: 42px;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            font-size: 7.5pt;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .cover-title {
+            font-family: century-gothic, 'Century Gothic', sans-serif;
+            font-size: 30pt;
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--text-on-dark);
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .cover-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .cover-subtitle {
+            font-size: 11pt;
+            color: var(--text-on-dark-secondary);
+            line-height: 1.6;
+            max-width: 70%;
+            margin-bottom: auto;
+        }
+
+        .cover-info-cards {
+            display: flex;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .cover-info-card {
+            flex: 1;
+            border-top: 2px solid var(--primary);
+            padding: 14px 0 0 0;
+        }
+
+        .cover-info-label {
+            font-size: 7pt;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-on-dark-muted);
+            margin-bottom: 4px;
+        }
+
+        .cover-info-value {
+            font-size: 10pt;
+            font-weight: 700;
+            color: var(--text-on-dark);
+        }
+
+        .cover-footer {
+            border-top: 1px solid var(--border-dark);
+            padding: 10px 24mm;
+            font-size: 7.5pt;
+            color: var(--text-on-dark-muted);
+            display: flex;
+            justify-content: space-between;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        .section-number {
+            font-family: century-gothic, 'Century Gothic', sans-serif;
+            font-size: 28pt;
+            font-weight: 400;
+            color: var(--primary);
+            margin-bottom: 2px;
+            letter-spacing: -0.02em;
+        }
+
+        .page-dark .section-number {
+            color: var(--primary);
+        }
+
+        .section-title {
+            font-family: century-gothic, 'Century Gothic', sans-serif;
+            font-size: 17pt;
+            font-weight: 400;
+            color: var(--text);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .page-dark .section-title {
+            color: var(--text-on-dark);
+        }
+
+        .section-line {
+            width: 100%;
+            height: 1px;
+            background: var(--line);
+            margin-bottom: 20px;
+        }
+
+        .page-dark .section-line {
+            background: var(--border-dark);
+        }
+
+        h3 {
+            font-size: 11pt;
+            font-weight: 700;
+            color: var(--text);
+            margin: 18px 0 8px 0;
+        }
+
+        .page-dark h3 {
+            color: var(--text-on-dark);
+        }
+
+        h4 {
+            font-size: 10pt;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin: 12px 0 6px 0;
+        }
+
+        .page-dark h4 {
+            color: var(--text-on-dark-secondary);
+        }
+
+        p {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .page-dark p {
+            color: var(--text-on-dark-secondary);
+        }
+
+        /* Увеличенный вводный абзац */
+        .lead {
+            font-size: 11pt;
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        /* ===== КАРТОЧКИ ===== */
+
+        /* lcard — карточка с золотой полосой слева */
+        .lcard {
+            background: var(--bg-white);
+            border-left: 3px solid var(--primary);
+            padding: 16px 18px;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        .page-light .lcard {
+            background: var(--bg-white);
+        }
+
+        .page-dark .lcard {
+            background: rgba(255, 255, 255, 0.06);
+            border-left-color: var(--primary);
+        }
+
+        .lcard h4 {
+            color: var(--text);
+            margin: 0 0 6px 0;
+            font-size: 10.5pt;
+        }
+
+        .page-dark .lcard h4 {
+            color: var(--text-on-dark);
+        }
+
+        .lcard ul {
+            margin: 0;
+            padding-left: 16px;
+        }
+
+        .lcard li {
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+            font-size: 9.5pt;
+        }
+
+        .page-dark .lcard li {
+            color: var(--text-on-dark-secondary);
+        }
+
+        .lcard p {
+            margin-bottom: 4px;
+            font-size: 9.5pt;
+        }
+
+        /* bcard — карточка с рамкой */
+        .bcard {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            padding: 16px 18px;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        .page-dark .bcard {
+            border-color: var(--border-dark);
+        }
+
+        .bcard-gold {
+            border-color: var(--primary);
+        }
+
+        .bcard h4 {
+            color: var(--text);
+            margin: 0 0 4px 0;
+            font-size: 10.5pt;
+        }
+
+        .page-dark .bcard h4 {
+            color: var(--text-on-dark);
+        }
+
+        .bcard .subtitle {
+            color: var(--primary);
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        /* dcard — поверхность (тонированная карточка без рамки) */
+        .dcard {
+            background: var(--bg-light);
+            padding: 16px 18px;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        .page-dark .dcard {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* ===== HIGHLIGHT ===== */
+        .highlight {
+            background: var(--accent);
+            color: #fff;
+            padding: 16px 20px;
+            margin: 16px 0;
+            page-break-inside: avoid;
+        }
+
+        .highlight strong {
+            color: #fff;
+        }
+
+        .highlight-gold {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .highlight-gold strong {
+            color: var(--bg-dark);
+        }
+
+        .highlight-navy {
+            background: var(--bg-navy);
+            color: #fff;
+        }
+
+        /* ===== GRID ===== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        .grid-2 > *, .grid-3 > * {
+            margin: 0;
+        }
+
+        /* ===== ТАБЛИЦЫ ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 9pt;
+        }
+
+        th {
+            background: var(--bg-dark);
+            color: #fff;
+            padding: 9px 12px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .page-dark th {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-on-dark);
+        }
+
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        .page-dark td {
+            border-bottom-color: var(--border-dark);
+            color: var(--text-on-dark-secondary);
+        }
+
+        tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        .page-dark tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        tr:nth-child(odd) {
+            background: transparent;
+        }
+
+        td:last-child.right {
+            text-align: right;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .page-dark td:last-child.right {
+            color: var(--text-on-dark);
+        }
+
+        tr.total td {
+            font-weight: 700;
+            color: var(--text);
+            border-top: 2px solid var(--primary);
+        }
+
+        .page-dark tr.total td {
+            color: var(--text-on-dark);
+        }
+
+        /* Спец-таблица (key-value) */
+        .spec-table td:first-child {
+            color: var(--text-muted);
+            width: 35%;
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .spec-table td:last-child {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .page-dark .spec-table td:first-child {
+            color: var(--text-on-dark-muted);
+        }
+
+        .page-dark .spec-table td:last-child {
+            color: var(--text-on-dark);
+        }
+
+        /* ===== СПИСКИ ===== */
+        ul, ol {
+            margin: 8px 0;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 3px;
+            color: var(--text-secondary);
+        }
+
+        .page-dark li {
+            color: var(--text-on-dark-secondary);
+        }
+
+        /* ===== ROADMAP ===== */
+        .roadmap-item {
+            border-left: 2px solid var(--primary);
+            padding: 12px 16px;
+            margin: 10px 0;
+            page-break-inside: avoid;
+        }
+
+        .page-dark .roadmap-item {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .roadmap-period {
+            font-size: 8pt;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .roadmap-title {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .page-dark .roadmap-title {
+            color: var(--text-on-dark);
+        }
+
+        .roadmap-desc {
+            font-size: 9pt;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .page-dark .roadmap-desc {
+            color: var(--text-on-dark-secondary);
+        }
+
+        /* ===== STEP CARDS ===== */
+        .step-card {
+            margin: 10px 0;
+            padding: 12px 16px;
+            border-left: 2px solid var(--primary);
+            page-break-inside: avoid;
+        }
+
+        .page-dark .step-card {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .step-number {
+            font-size: 7.5pt;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 2px;
+        }
+
+        .step-title {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 10pt;
+            margin-bottom: 4px;
+        }
+
+        .page-dark .step-title {
+            color: var(--text-on-dark);
+        }
+
+        .step-desc {
+            color: var(--text-secondary);
+            font-size: 9pt;
+            line-height: 1.5;
+        }
+
+        .page-dark .step-desc {
+            color: var(--text-on-dark-secondary);
+        }
+
+        /* ===== KPI / МЕТРИКИ ===== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 14px 0;
+        }
+
+        .kpi-card {
+            border-top: 2px solid var(--primary);
+            padding: 14px 0 0 0;
+            page-break-inside: avoid;
+        }
+
+        .kpi-value {
+            font-family: century-gothic, 'Century Gothic', sans-serif;
+            font-size: 20pt;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .page-dark .kpi-value {
+            color: var(--text-on-dark);
+        }
+
+        .kpi-label {
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .page-dark .kpi-label {
+            color: var(--text-on-dark-muted);
+        }
+
+        .kpi-desc {
+            font-size: 8.5pt;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .page-dark .kpi-desc {
+            color: var(--text-on-dark-secondary);
+        }
+
+        /* ===== BUDGET ===== */
+        .budget {
+            font-size: 14pt;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .page-dark .budget {
+            border-top-color: var(--border-dark);
+        }
+
+        /* ===== УТИЛИТЫ ===== */
+        .no-break {
+            page-break-inside: avoid;
+        }
+
+        strong {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .page-dark strong {
+            color: var(--text-on-dark);
+        }
+
+        .note {
+            font-size: 8.5pt;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 6px;
+        }
+
+        .page-dark .note {
+            color: var(--text-on-dark-muted);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .gold { color: var(--primary); }
+        .accent { color: var(--accent); }
+
+        /* Тонкий разделитель */
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: var(--border-light);
+            margin: 16px 0;
+        }
+
+        .page-dark .divider {
+            background: var(--border-dark);
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== СТРАНИЦА 1: ТИТУЛЬНАЯ (тёмная) ==================== -->
+<div class="cover">
+    <div class="cover-top-line"></div>
+    <div class="cover-body">
+        <div class="cover-logo">
+            <!-- СТИЛЬ: логотип — абсолютный путь через file:// (белая версия для тёмного фона) -->
+            <img src="../covers/nedvex-logo-white.svg" alt="Nedvex">
+        </div>
+
+        <div class="cover-badge">Отчёт о реализации проекта</div>
+
+        <h1 class="cover-title">Заголовок<br>документа</h1>
+        <div class="cover-divider"></div>
+
+        <div class="cover-subtitle">
+            Краткое описание проекта или назначение документа. Одно-два предложения,
+            раскрывающие суть.
+        </div>
+
+        <div class="cover-info-cards">
+            <div class="cover-info-card">
+                <div class="cover-info-label">Заказчик</div>
+                <div class="cover-info-value">Nedvex Development</div>
+            </div>
+            <div class="cover-info-card">
+                <div class="cover-info-label">Период</div>
+                <div class="cover-info-value">Январь — Март 2026</div>
+            </div>
+            <div class="cover-info-card">
+                <div class="cover-info-label">Подготовлен</div>
+                <div class="cover-info-value">Компания</div>
+            </div>
+        </div>
+    </div>
+    <div class="cover-footer">
+        <span>NEDVEX DEVELOPMENT · nedvex.ru</span>
+        <span>Конфиденциально</span>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 2: БЕЛАЯ — Содержание / Введение ==================== -->
+<div class="page page-white">
+    <div class="page-header"></div>
+    <div class="page-body">
+        <div class="section-number">01</div>
+        <div class="section-title">Введение</div>
+        <div class="section-line"></div>
+
+        <p class="lead">
+            Вводный текст документа. Используется увеличенный шрифт для первого абзаца раздела.
+            Описание целей и задач, которые были поставлены в рамках проекта.
+        </p>
+
+        <p>Основной текст документа набирается стандартным шрифтом. Цвет текста — мягкий тёмно-серый,
+        обеспечивающий комфортное чтение. Все элементы выполнены в сдержанном премиальном стиле.</p>
+
+        <div class="lcard no-break">
+            <h4>Карточка с золотой полосой</h4>
+            <p>Описание. Используется для ключевых блоков, этапов, направлений работы.</p>
+        </div>
+
+        <div class="lcard no-break">
+            <h4>Ещё одна карточка</h4>
+            <ul>
+                <li>Пункт списка внутри карточки</li>
+                <li>Пункт списка внутри карточки</li>
+                <li>Пункт списка внутри карточки</li>
+            </ul>
+        </div>
+
+        <div class="highlight no-break">
+            <strong>Акцентный блок (оранжевый)</strong> — ключевой вывод или важная цифра, привлекающая внимание.
+        </div>
+    </div>
+    <div class="page-footer">
+        <div class="page-footer-left">
+            NEDVEX <span class="page-footer-dot">·</span> Отчёт <span class="page-footer-dot">·</span> Название проекта
+        </div>
+        <div>2</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 3: СЕРАЯ — KPI и метрики ==================== -->
+<div class="page page-light">
+    <div class="page-header"></div>
+    <div class="page-body">
+        <div class="section-number">02</div>
+        <div class="section-title">Ключевые показатели</div>
+        <div class="section-line"></div>
+
+        <div class="kpi-grid no-break">
+            <div class="kpi-card">
+                <div class="kpi-value">2,450</div>
+                <div class="kpi-label">Лидов</div>
+                <div class="kpi-desc">За отчётный период</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">18.3%</div>
+                <div class="kpi-label">Конверсия</div>
+                <div class="kpi-desc">В целевое действие</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">4.2x</div>
+                <div class="kpi-label">ROI</div>
+                <div class="kpi-desc">Возврат инвестиций</div>
+            </div>
+        </div>
+
+        <h3>Динамика по месяцам</h3>
+
+        <table class="no-break">
+            <thead>
+                <tr>
+                    <th>Показатель</th>
+                    <th>Январь</th>
+                    <th>Февраль</th>
+                    <th>Март</th>
+                    <th>Итого</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Лиды</td>
+                    <td>720</td>
+                    <td>830</td>
+                    <td>900</td>
+                    <td class="right">2 450</td>
+                </tr>
+                <tr>
+                    <td>Конверсия</td>
+                    <td>16.1%</td>
+                    <td>18.7%</td>
+                    <td>20.2%</td>
+                    <td class="right">18.3%</td>
+                </tr>
+                <tr>
+                    <td>Бюджет, ₽</td>
+                    <td>450 000</td>
+                    <td>520 000</td>
+                    <td>480 000</td>
+                    <td class="right">1 450 000</td>
+                </tr>
+                <tr class="total">
+                    <td><strong>CPL, ₽</strong></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="right"><strong>592</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="highlight-gold no-break">
+            <strong>Золотой акцентный блок</strong> — можно использовать для ключевых выводов на светлом фоне.
+        </div>
+    </div>
+    <div class="page-footer">
+        <div class="page-footer-left">
+            NEDVEX <span class="page-footer-dot">·</span> Отчёт <span class="page-footer-dot">·</span> Название проекта
+        </div>
+        <div>3</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 4: ТЁМНАЯ — Результаты работ ==================== -->
+<div class="page page-dark">
+    <div class="page-header"></div>
+    <div class="page-body">
+        <div class="section-number">03</div>
+        <div class="section-title">Выполненные работы</div>
+        <div class="section-line"></div>
+
+        <p class="lead">Обзор ключевых направлений работ за отчётный период и достигнутых результатов.</p>
+
+        <div class="grid-2">
+            <div class="lcard">
+                <h4>Контекстная реклама</h4>
+                <ul>
+                    <li>Запуск 12 рекламных кампаний</li>
+                    <li>Оптимизация ставок</li>
+                    <li>А/Б тестирование креативов</li>
+                </ul>
+            </div>
+            <div class="lcard">
+                <h4>SEO-продвижение</h4>
+                <ul>
+                    <li>Технический аудит сайта</li>
+                    <li>Оптимизация 45 страниц</li>
+                    <li>Наращивание ссылочной массы</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bcard bcard-gold no-break">
+            <h4>Карточка с золотой рамкой</h4>
+            <div class="subtitle">Ключевой результат</div>
+            <p>Описание достигнутого результата. Можно использовать для выделения особо значимых достижений.</p>
+            <div class="budget">6 150 000 ₽</div>
+        </div>
+
+        <div class="dcard no-break">
+            <h4>Тонированная карточка</h4>
+            <p>Используется для дополнительной информации, примечаний, комментариев.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+        <div class="page-footer-left">
+            NEDVEX <span class="page-footer-dot">·</span> Отчёт <span class="page-footer-dot">·</span> Название проекта
+        </div>
+        <div>4</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 5: БЕЛАЯ — Дорожная карта ==================== -->
+<div class="page page-white">
+    <div class="page-header"></div>
+    <div class="page-body">
+        <div class="section-number">04</div>
+        <div class="section-title">План на следующий период</div>
+        <div class="section-line"></div>
+
+        <div class="roadmap-item">
+            <div class="roadmap-period">Апрель 2026</div>
+            <div class="roadmap-title">Масштабирование рекламных кампаний</div>
+            <div class="roadmap-desc">Увеличение бюджета на эффективные каналы, запуск новых направлений таргетированной рекламы.</div>
+        </div>
+
+        <div class="roadmap-item">
+            <div class="roadmap-period">Май 2026</div>
+            <div class="roadmap-title">Запуск контент-маркетинга</div>
+            <div class="roadmap-desc">Создание экспертного контента, публикации в профильных СМИ, развитие блога.</div>
+        </div>
+
+        <div class="roadmap-item">
+            <div class="roadmap-period">Июнь 2026</div>
+            <div class="roadmap-title">Оптимизация воронки продаж</div>
+            <div class="roadmap-desc">Анализ точек потери конверсии, внедрение CRM-автоматизации, персонализация коммуникаций.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3>Рекомендуемые шаги</h3>
+
+        <div class="step-card no-break">
+            <div class="step-number">Шаг 01 — Аналитика</div>
+            <div class="step-desc">Провести детальный анализ воронки за Q1, выявить точки роста и оптимизации.</div>
+        </div>
+
+        <div class="step-card no-break">
+            <div class="step-number">Шаг 02 — Стратегия</div>
+            <div class="step-desc">Скорректировать стратегию на основании полученных данных, утвердить KPI на Q2.</div>
+        </div>
+
+        <div class="step-card no-break">
+            <div class="step-number">Шаг 03 — Реализация</div>
+            <div class="step-desc">Приступить к реализации обновлённой стратегии с еженедельным контролем показателей.</div>
+        </div>
+    </div>
+    <div class="page-footer">
+        <div class="page-footer-left">
+            NEDVEX <span class="page-footer-dot">·</span> Отчёт <span class="page-footer-dot">·</span> Название проекта
+        </div>
+        <div>5</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 6: СЕРАЯ — Спецификация ==================== -->
+<div class="page page-light">
+    <div class="page-header"></div>
+    <div class="page-body">
+        <div class="section-number">05</div>
+        <div class="section-title">Спецификация</div>
+        <div class="section-line"></div>
+
+        <table class="spec-table no-break">
+            <tbody>
+                <tr>
+                    <td>Заказчик</td>
+                    <td>Nedvex Development</td>
+                </tr>
+                <tr>
+                    <td>Проект</td>
+                    <td>Название проекта</td>
+                </tr>
+                <tr>
+                    <td>Период</td>
+                    <td>Январь — Март 2026</td>
+                </tr>
+                <tr>
+                    <td>Бюджет</td>
+                    <td>1 450 000 ₽</td>
+                </tr>
+                <tr>
+                    <td>Статус</td>
+                    <td>Завершён</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="grid-3 no-break">
+            <div class="bcard">
+                <h4>Направление 1</h4>
+                <p>Краткое описание результата или показателей по направлению.</p>
+            </div>
+            <div class="bcard">
+                <h4>Направление 2</h4>
+                <p>Краткое описание результата или показателей по направлению.</p>
+            </div>
+            <div class="bcard">
+                <h4>Направление 3</h4>
+                <p>Краткое описание результата или показателей по направлению.</p>
+            </div>
+        </div>
+
+        <div class="highlight-navy no-break">
+            <strong>Тёмно-синий акцентный блок</strong> — третий вариант выделения, отсылающий к навигационным панелям сайта Nedvex.
+        </div>
+
+        <div class="note">Примечание: данные приведены в округлённом виде. Детализация доступна по запросу.</div>
+    </div>
+    <div class="page-footer">
+        <div class="page-footer-left">
+            NEDVEX <span class="page-footer-dot">·</span> Отчёт <span class="page-footer-dot">·</span> Название проекта
+        </div>
+        <div>6</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 7: ТЁМНАЯ — Заключение ==================== -->
+<div class="page page-dark">
+    <div class="page-header"></div>
+    <div class="page-body">
+        <div class="section-number">06</div>
+        <div class="section-title">Заключение</div>
+        <div class="section-line"></div>
+
+        <p class="lead">
+            Подведение итогов за отчётный период. Все ключевые показатели достигнуты,
+            работа по проекту продолжается в соответствии с утверждённым планом.
+        </p>
+
+        <div class="kpi-grid no-break">
+            <div class="kpi-card">
+                <div class="kpi-value">+34%</div>
+                <div class="kpi-label">Рост трафика</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">-22%</div>
+                <div class="kpi-label">Снижение CPL</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">98%</div>
+                <div class="kpi-label">Выполнение плана</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p>Благодарим за сотрудничество. Готовы обсудить результаты и скорректировать стратегию на следующий квартал.</p>
+
+        <div style="margin-top: 40px; border-top: 2px solid var(--primary); padding-top: 16px; text-align: center;">
+            <div style="font-size: 12pt; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px;">
+                NEDVEX DEVELOPMENT
+            </div>
+            <p style="font-size: 8.5pt; color: var(--text-on-dark-muted); margin: 0;">nedvex.ru</p>
+        </div>
+    </div>
+    <div class="page-footer">
+        <div class="page-footer-left">
+            NEDVEX <span class="page-footer-dot">·</span> Отчёт <span class="page-footer-dot">·</span> Название проекта
+        </div>
+        <div>7</div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Эталон стиля: Нейроинформ (тёмная тема, оранжевые акценты)</title>
+    <style>
+        /* ===== ШРИФТЫ ===== */
+        /* СТИЛЬ: PT Sans. Укажи абсолютные пути к шрифтам через file:// */
+        @font-face {
+            font-family: 'PT Sans';
+            src: url('file:///Users/mitinrs/Marketing_B/client/public/fonts/PTSans-Regular.ttf') format('truetype');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'PT Sans';
+            src: url('file:///Users/mitinrs/Marketing_B/client/public/fonts/PTSans-Bold.ttf') format('truetype');
+            font-weight: 700;
+        }
+
+        /* ===== НАСТРОЙКИ СТРАНИЦЫ ===== */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        /* ===== ПЕРЕМЕННЫЕ ===== */
+        :root {
+            --bg: #000000;
+            --bg-card: #171717;
+            --bg-surface: #1c1c1c;
+            --bg-elevated: #252525;
+            --primary: #FE5428;
+            --primary-hover: #FF7C59;
+            --text: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.64);
+            --text-muted: rgba(255, 255, 255, 0.4);
+            --border: #49484B;
+            --input: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PT Sans', 'Inter', -apple-system, 'Segoe UI', sans-serif;
+            font-size: 10pt;
+            line-height: 1.55;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* ===== СТРАНИЦА ===== */
+        /*
+            СТИЛЬ: постраничная вёрстка. Каждая страница — отдельный <div class="page">.
+            Внутри: .page-header (цветная полоса) → .page-body (контент) → .page-footer (колонтитул).
+        */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 0;
+            position: relative;
+            page-break-after: always;
+            overflow: hidden;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        /* Верхняя акцентная полоса */
+        .page-header {
+            height: 4px;
+            background: var(--primary);
+            width: 100%;
+        }
+
+        .page-body {
+            padding: 20mm 18mm 25mm 18mm;
+        }
+
+        /* Нижний колонтитул */
+        .page-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 8px 18mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 8pt;
+            color: var(--text-muted);
+        }
+
+        .page-footer-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .page-footer-dot {
+            color: var(--primary);
+        }
+
+        /* ===== ТИТУЛЬНАЯ СТРАНИЦА ===== */
+        /*
+            СТИЛЬ: без фотографии. Чёрный фон, логотип сверху, заголовок крупно,
+            список направлений со стрелками, информационные карточки внизу.
+        */
+        .cover {
+            width: 210mm;
+            height: 297mm;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            page-break-after: always;
+        }
+
+        .cover-header {
+            height: 6px;
+            background: var(--primary);
+        }
+
+        .cover-body {
+            flex: 1;
+            padding: 30mm 22mm 20mm 22mm;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cover-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 50px;
+        }
+
+        .cover-logo img {
+            height: 48px;
+        }
+
+        .cover-logo-text {
+            font-size: 14pt;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 4px 14px;
+            margin-bottom: 30px;
+        }
+
+        .cover-title {
+            font-size: 28pt;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .cover-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .cover-areas {
+            margin-bottom: auto;
+        }
+
+        .cover-area {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 10.5pt;
+            color: var(--text-secondary);
+        }
+
+        .cover-area-arrow {
+            color: var(--primary);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .cover-info-cards {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .cover-info-card {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+        }
+
+        .cover-info-label {
+            font-size: 7.5pt;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .cover-info-value {
+            font-size: 10pt;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .cover-footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 10px 22mm;
+            font-size: 8pt;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        .section-number {
+            font-size: 22pt;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 16pt;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 11pt;
+            font-weight: 700;
+            color: var(--text);
+            margin: 16px 0 8px 0;
+        }
+
+        h4 {
+            font-size: 10pt;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin: 12px 0 6px 0;
+        }
+
+        p {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== КАРТОЧКИ ===== */
+        /* lcard — карточка с акцентной полосой слева (аналог .stage в Лайм) */
+        .lcard {
+            background: var(--bg-card);
+            border-left: 3px solid var(--primary);
+            padding: 16px 18px;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        .lcard h4 {
+            color: var(--text);
+            margin: 0 0 8px 0;
+            font-size: 11pt;
+        }
+
+        .lcard ul {
+            margin: 0;
+            padding-left: 16px;
+        }
+
+        .lcard li {
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+            font-size: 9.5pt;
+        }
+
+        .lcard p {
+            margin-bottom: 4px;
+        }
+
+        /* bcard — карточка с рамкой */
+        .bcard {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 16px 18px;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        .bcard-orange {
+            border-color: var(--primary);
+        }
+
+        .bcard-light-orange {
+            border-color: var(--primary-hover);
+        }
+
+        .bcard h4 {
+            color: var(--text);
+            margin: 0 0 4px 0;
+            font-size: 11pt;
+        }
+
+        .bcard .subtitle {
+            color: var(--primary);
+            font-size: 9pt;
+            margin-bottom: 10px;
+        }
+
+        .budget {
+            font-size: 13pt;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* dcard — тёмная карточка (без рамки) */
+        .dcard {
+            background: var(--bg-surface);
+            padding: 16px 18px;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        /* ===== GRID ===== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .grid-2 > * {
+            margin: 0;
+        }
+
+        /* ===== ТАБЛИЦЫ ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 9pt;
+        }
+
+        th {
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 7px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background: var(--bg-surface);
+        }
+
+        tr:nth-child(odd) {
+            background: transparent;
+        }
+
+        td:last-child.right {
+            text-align: right;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        tr.total td {
+            font-weight: 700;
+            color: var(--text);
+            border-top: 1px solid var(--primary);
+        }
+
+        /* Спец-таблица (без шапки, key-value) */
+        .spec-table td:first-child {
+            color: var(--text-muted);
+            width: 35%;
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .spec-table td:last-child {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* ===== СПИСКИ ===== */
+        ul, ol {
+            margin: 8px 0;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 3px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== HIGHLIGHT ===== */
+        .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, #c93e16 100%);
+            color: #fff;
+            padding: 16px 20px;
+            margin: 16px 0;
+            page-break-inside: avoid;
+        }
+
+        .highlight strong {
+            color: #fff;
+        }
+
+        /* ===== ROADMAP ===== */
+        .roadmap-item {
+            background: var(--bg-card);
+            border-left: 3px solid var(--primary);
+            padding: 14px 16px;
+            margin: 10px 0;
+            page-break-inside: avoid;
+        }
+
+        .roadmap-period {
+            font-size: 9pt;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .roadmap-title {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .roadmap-desc {
+            font-size: 9pt;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        /* ===== STEP CARDS ===== */
+        .step-card {
+            margin: 10px 0;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--primary);
+            page-break-inside: avoid;
+        }
+
+        .step-number {
+            font-size: 8pt;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 2px;
+        }
+
+        .step-title {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 10pt;
+            margin-bottom: 4px;
+        }
+
+        .step-desc {
+            color: var(--text-secondary);
+            font-size: 9pt;
+            line-height: 1.45;
+        }
+
+        /* ===== УТИЛИТЫ ===== */
+        .no-break {
+            page-break-inside: avoid;
+        }
+
+        strong {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .note {
+            font-size: 8.5pt;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 6px;
+        }
+
+        .warning {
+            color: var(--primary-hover);
+            font-size: 9pt;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== СТРАНИЦА 1: ТИТУЛЬНАЯ ==================== -->
+<div class="cover">
+    <div class="cover-header"></div>
+    <div class="cover-body">
+        <div class="cover-logo">
+            <!-- СТИЛЬ: логотип — абсолютный путь через file:// -->
+            <img src="file:///Users/mitinrs/Marketing_B/client/public/logo_header.png" alt="Logo">
+            <div class="cover-logo-text">
+                <span style="color: var(--primary);">НЕЙРО</span><span>ИНФОРМ</span>
+            </div>
+        </div>
+
+        <div class="cover-badge">Тип документа</div>
+
+        <h1 class="cover-title">Заголовок<br>документа</h1>
+        <div class="cover-divider"></div>
+
+        <div class="cover-areas">
+            <div class="cover-area">
+                <span class="cover-area-arrow">→</span>
+                <span>Направление 1</span>
+            </div>
+            <div class="cover-area">
+                <span class="cover-area-arrow">→</span>
+                <span>Направление 2</span>
+            </div>
+            <div class="cover-area">
+                <span class="cover-area-arrow">→</span>
+                <span>Направление 3</span>
+            </div>
+        </div>
+
+        <div class="cover-info-cards">
+            <div class="cover-info-card">
+                <div class="cover-info-label">Параметр 1</div>
+                <div class="cover-info-value">Значение</div>
+            </div>
+            <div class="cover-info-card">
+                <div class="cover-info-label">Параметр 2</div>
+                <div class="cover-info-value">Значение</div>
+            </div>
+            <div class="cover-info-card">
+                <div class="cover-info-label">Параметр 3</div>
+                <div class="cover-info-value">Значение</div>
+            </div>
+        </div>
+    </div>
+    <div class="cover-footer">
+        <!-- СТИЛЬ: футер обложки -->
+        <span>КОМПАНИЯ · сайт.ru</span>
+        <span>Конфиденциально</span>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 2: КОНТЕНТ ==================== -->
+<div class="page">
+    <div class="page-header"></div>
+    <div class="page-body">
+        <p style="margin-bottom: 16px; color: var(--text-secondary); font-size: 10.5pt; line-height: 1.6;">
+            Вводный текст документа. Используется вместо блока lead — просто абзац с увеличенным шрифтом.
+        </p>
+
+        <!-- lcard — аналог stage/lead в этом стиле -->
+        <div class="lcard no-break">
+            <h4>Карточка с акцентной полосой</h4>
+            <p style="font-size: 9.5pt;">Описание. Используется для этапов, направлений, ключевых блоков информации.</p>
+        </div>
+
+        <div class="lcard no-break">
+            <h4>Ещё одна карточка</h4>
+            <ul>
+                <li>Пункт списка</li>
+                <li>Пункт списка</li>
+                <li>Пункт списка</li>
+            </ul>
+        </div>
+
+        <div class="highlight no-break">
+            <strong>Акцентный блок</strong> — ключевой вывод или важная цифра.
+        </div>
+    </div>
+    <div class="page-footer">
+        <div class="page-footer-left">
+            <!-- СТИЛЬ: футер страницы -->
+            КОМПАНИЯ <span class="page-footer-dot">·</span> Тип документа <span class="page-footer-dot">·</span> Название
+        </div>
+        <div>2</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 3: СЕКЦИЯ С НОМЕРОМ ==================== -->
+<div class="page">
+    <div class="page-header"></div>
+    <div class="page-body">
+        <div class="section-number">01</div>
+        <div class="section-title">Название секции</div>
+
+        <table class="no-break">
+            <thead>
+                <tr>
+                    <th>Колонка 1</th>
+                    <th>Колонка 2</th>
+                    <th>Колонка 3</th>
+                    <th>Колонка 4</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Данные</td>
+                    <td><strong>Значение</strong></td>
+                    <td>Данные</td>
+                    <td>Данные</td>
+                </tr>
+                <tr>
+                    <td>Данные</td>
+                    <td><strong>Значение</strong></td>
+                    <td>Данные</td>
+                    <td>Данные</td>
+                </tr>
+                <tr class="total">
+                    <td><strong>ИТОГО</strong></td>
+                    <td></td>
+                    <td></td>
+                    <td class="right"><strong>Значение</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="grid-2">
+            <div class="lcard">
+                <h4>Левая колонка</h4>
+                <ul>
+                    <li>Пункт</li>
+                    <li>Пункт</li>
+                </ul>
+            </div>
+            <div class="lcard">
+                <h4>Правая колонка</h4>
+                <ul>
+                    <li>Пункт</li>
+                    <li>Пункт</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bcard bcard-orange no-break">
+            <h4>Карточка с рамкой</h4>
+            <p>Текст внутри карточки с оранжевой рамкой.</p>
+            <div class="budget">1.5 млн ₽</div>
+        </div>
+    </div>
+    <div class="page-footer">
+        <div class="page-footer-left">
+            КОМПАНИЯ <span class="page-footer-dot">·</span> Тип документа <span class="page-footer-dot">·</span> Название
+        </div>
+        <div>3</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 4: ДОРОЖНАЯ КАРТА ==================== -->
+<div class="page">
+    <div class="page-header"></div>
+    <div class="page-body">
+        <div class="section-number">02</div>
+        <div class="section-title">Дорожная карта</div>
+
+        <div class="roadmap-item">
+            <div class="roadmap-period">Неделя 1-2</div>
+            <div class="roadmap-title">Название этапа</div>
+            <div class="roadmap-desc">Описание работ на этом этапе.</div>
+        </div>
+
+        <div class="roadmap-item">
+            <div class="roadmap-period">Месяц 1</div>
+            <div class="roadmap-title">Название этапа</div>
+            <div class="roadmap-desc">Описание работ на этом этапе.</div>
+        </div>
+
+        <div class="roadmap-item">
+            <div class="roadmap-period">Месяц 2-3</div>
+            <div class="roadmap-title">Название этапа</div>
+            <div class="roadmap-desc">Описание работ на этом этапе.</div>
+        </div>
+
+        <!-- Step cards — пошаговые рекомендации -->
+        <h3 style="margin-top: 24px;">Рекомендуемые шаги</h3>
+
+        <div class="step-card no-break">
+            <div class="step-number">Шаг 1 — Название</div>
+            <div class="step-desc">Описание шага.</div>
+        </div>
+
+        <div class="step-card no-break">
+            <div class="step-number">Шаг 2 — Название</div>
+            <div class="step-desc">Описание шага.</div>
+        </div>
+
+        <div style="margin-top: 40px; padding: 16px 20px; border: 1px solid var(--border); text-align: center;">
+            <div style="font-size: 11pt; font-weight: 700; margin-bottom: 4px;">
+                <span style="color: var(--text);">КОМПАНИЯ</span>
+            </div>
+            <p style="font-size: 8.5pt; color: var(--text-muted); margin: 0;">сайт.ru</p>
+        </div>
+    </div>
+    <div class="page-footer">
+        <div class="page-footer-left">
+            КОМПАНИЯ <span class="page-footer-dot">·</span> Тип документа <span class="page-footer-dot">·</span> Название
+        </div>
+        <div>4</div>
+    </div>
+</div>
+
+</body>
+</html>

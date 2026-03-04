@@ -1,17 +1,13 @@
 {
-  "name": "kp-generator",
-  "version": "1.0.0",
-  "description": "Генератор PDF коммерческих предложений",
-  "main": "generate-pdf.js",
+  "name": "doc-generator",
+  "version": "2.0.0",
+  "description": "Инструменты генерации документов (PDF, PPTX, DOCX)",
   "scripts": {
-    "generate": "node generate-pdf.js",
-    "list-vars": "node generate-pdf.js --list-vars",
-    "validate": "node generate-pdf.js --validate"
-  },
-  "bin": {
-    "kp-pdf": "./generate-pdf.js"
+    "pdf": "node tools/html-to-pdf.js"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "pdf-lib": "^1.17.1",
     "puppeteer": "^23.0.0"
   },
   "engines": {

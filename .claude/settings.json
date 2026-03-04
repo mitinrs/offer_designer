@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__puppeteer__puppeteer_evaluate",
+      "Bash(kill:*)",
+      "Read(//System/Library/Fonts/Supplemental/**)",
+      "Bash(NODE_PATH=template/node_modules node:*)",
+      "mcp__puppeteer__puppeteer_navigate",
+      "Bash(ln -sf:*)",
+      "Bash(curl:*)",
+      "mcp__playwright__browser_run_code",
+      "mcp__puppeteer__puppeteer_connect_active_tab",
+      "WebFetch(domain:nedvex.ru)"
+    ]
+  }
+}

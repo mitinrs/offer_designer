@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Эталон стиля: LIME (зелёная тема, гибридный светлый/тёмный)</title>
+    <style>
+        /* ===== НАСТРОЙКИ СТРАНИЦЫ ===== */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        /* ===== ПЕРЕМЕННЫЕ ===== */
+        :root {
+            /* Светлая тема */
+            --primary: #32cd32;
+            --primary-dark: #228b22;
+            --text: #374151;
+            --text-heading: #111827;
+            --text-light: #6b7280;
+            --bg-light: #f5f5f5;
+            --border: #e5e7eb;
+
+            /* Тёмная тема (emerald с лендинга) */
+            --dark-bg: #022c22;
+            --dark-bg-to: #064e3b;
+            --dark-card: rgba(6, 78, 59, 0.5);
+            --dark-card-border: rgba(50, 205, 50, 0.2);
+            --dark-text: #ffffff;
+            --dark-text-secondary: rgba(255, 255, 255, 0.75);
+            --dark-text-muted: rgba(255, 255, 255, 0.45);
+            --dark-border: rgba(50, 205, 50, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.6;
+            color: var(--text);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* ===== СТРАНИЦА (базовая — светлая) ===== */
+        /*
+            СТИЛЬ: постраничная вёрстка. Каждая страница — <div class="page">.
+            Светлые страницы: белый фон, стандартный контент.
+            Тёмные страницы: класс .dark — emerald-градиент с лендинга lime360.ru.
+        */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            position: relative;
+            page-break-after: always;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        .page-body {
+            padding: 20mm 18mm 25mm 18mm;
+        }
+
+        /* Футер страницы (светлый) */
+        .page-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            border-top: 1px solid var(--border);
+            padding: 8px 18mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 8pt;
+            color: var(--text-light);
+            letter-spacing: 0.3px;
+        }
+
+        .page-footer-dot {
+            color: var(--primary);
+        }
+
+        /* ===== ТЁМНАЯ СТРАНИЦА ===== */
+        /* Тематические — плоский тёмный фон (верхний цвет градиента) */
+        .page.dark {
+            background: var(--dark-bg);
+            color: var(--dark-text-secondary);
+        }
+
+        /* Финальная страница — с градиентом, как на обложке */
+        .page.dark.closing {
+            background: linear-gradient(160deg, var(--dark-bg) 0%, var(--dark-bg-to) 100%);
+        }
+
+        .page.dark h2,
+        .page.dark h3,
+        .page.dark h4 {
+            color: var(--dark-text);
+        }
+
+        .page.dark p {
+            color: var(--dark-text-secondary);
+        }
+
+        .page.dark strong {
+            color: var(--dark-text);
+        }
+
+        .page.dark li {
+            color: var(--dark-text-secondary);
+        }
+
+        .page.dark .page-footer {
+            border-top-color: var(--dark-border);
+            color: var(--dark-text-muted);
+        }
+
+        /* ===== ТИТУЛЬНАЯ СТРАНИЦА (тёмная) ===== */
+        /*
+            СТИЛЬ: тёмный emerald-градиент, логотип LIME сверху,
+            крупный заголовок, направления со стрелками, инфо-карточки внизу.
+            Вдохновлено dark-секцией лендинга lime360.ru.
+        */
+        .cover {
+            width: 210mm;
+            min-height: 297mm;
+            background: linear-gradient(160deg, var(--dark-bg) 0%, var(--dark-bg-to) 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            page-break-after: always;
+        }
+
+        .cover-accent {
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .cover-body {
+            flex: 1;
+            padding: 28mm 25mm 20mm 25mm;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cover-logo {
+            font-family: 'Montserrat', 'Inter', 'Segoe UI', system-ui, sans-serif;
+            font-size: 18pt;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--primary);
+            margin-bottom: 50px;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            font-size: 7.5pt;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--primary);
+            background: rgba(50, 205, 50, 0.1);
+            border: 1px solid rgba(50, 205, 50, 0.25);
+            border-radius: 20px;
+            padding: 5px 16px;
+            margin-bottom: 28px;
+        }
+
+        .cover-title {
+            font-size: 30pt;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--dark-text);
+            margin-bottom: 16px;
+        }
+
+        .cover-subtitle {
+            font-size: 12pt;
+            font-weight: 400;
+            color: var(--dark-text-secondary);
+            line-height: 1.55;
+            margin-bottom: 28px;
+            max-width: 85%;
+        }
+
+        .cover-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            margin-bottom: 30px;
+        }
+
+        .cover-areas {
+            margin-bottom: auto;
+        }
+
+        .cover-area {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 7px 0;
+            font-size: 10.5pt;
+            color: var(--dark-text-secondary);
+        }
+
+        .cover-area-arrow {
+            color: var(--primary);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .cover-info-cards {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .cover-info-card {
+            flex: 1;
+            background: var(--dark-card);
+            border: 1px solid var(--dark-card-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .cover-info-label {
+            font-size: 7pt;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--dark-text-muted);
+            margin-bottom: 4px;
+        }
+
+        .cover-info-value {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        .cover-footer {
+            border-top: 1px solid var(--dark-border);
+            padding: 10px 25mm;
+            font-size: 8pt;
+            color: var(--dark-text-muted);
+            display: flex;
+            justify-content: space-between;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== ЗАГОЛОВКИ (светлые страницы) ===== */
+        h2 {
+            font-size: 14pt;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin: 24px 0 12px 0;
+            letter-spacing: -0.02em;
+        }
+
+        h3 {
+            font-size: 11pt;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin: 16px 0 8px 0;
+        }
+
+        h4 {
+            font-size: 10pt;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin: 12px 0 6px 0;
+        }
+
+        /* ===== ТЕКСТ ===== */
+        p {
+            margin-bottom: 10px;
+        }
+
+        /* Блок: lead — вводный текст */
+        .lead {
+            font-size: 11pt;
+            color: var(--text);
+            padding: 14px 18px;
+            background: var(--bg-light);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+
+        /* ===== СПИСКИ ===== */
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        /* ===== ТАБЛИЦЫ ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10pt;
+        }
+
+        th {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 9.5pt;
+        }
+
+        th:first-child {
+            border-radius: 6px 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 6px 0 0;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        tr.total td {
+            font-weight: 700;
+            color: var(--text-heading);
+            border-top: 2px solid var(--primary);
+        }
+
+        td.right {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        /* Таблица на тёмном фоне */
+        .page.dark table {
+            font-size: 9.5pt;
+        }
+
+        .page.dark th {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .page.dark td {
+            border-bottom-color: var(--dark-border);
+            color: var(--dark-text-secondary);
+        }
+
+        .page.dark tr:nth-child(even) {
+            background: rgba(6, 78, 59, 0.3);
+        }
+
+        .page.dark tr:nth-child(odd) {
+            background: transparent;
+        }
+
+        .page.dark tr.total td {
+            color: var(--dark-text);
+        }
+
+        /* ===== БЛОКИ (светлые страницы) ===== */
+
+        /* Блок: highlight — акцентный */
+        .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, #2ab82a 100%);
+            color: #fff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .highlight strong {
+            color: #fff;
+        }
+
+        .highlight p {
+            margin: 0;
+        }
+
+        .highlight p + p {
+            margin-top: 8px;
+        }
+
+        /* Блок: stage — этапы работ */
+        .stage {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            padding: 16px 18px;
+            margin: 12px 0;
+        }
+
+        .stage h3 {
+            color: var(--text-heading);
+            margin: 0 0 8px 0;
+        }
+
+        .stage ul {
+            margin: 0;
+        }
+
+        /* Блок: card — карточка */
+        .card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin: 12px 0;
+        }
+
+        /* Блок: grid-2 — две колонки */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .grid-2 > * {
+            margin: 0;
+        }
+
+        /* Блок: quote — цитата */
+        .quote {
+            border-left: 3px solid var(--primary);
+            padding-left: 16px;
+            margin: 15px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        /* ===== БЛОКИ НА ТЁМНЫХ СТРАНИЦАХ ===== */
+        /*
+            Карточки на тёмном фоне: полупрозрачный emerald фон,
+            тонкая зелёная рамка, скруглённые углы — как на лендинге.
+        */
+
+        /* dcard — тёмная карточка с рамкой (основной блок на dark-страницах) */
+        .dcard {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-card-border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        .dcard h3, .dcard h4 {
+            color: var(--dark-text);
+            margin: 0 0 6px 0;
+        }
+
+        .dcard p {
+            color: var(--dark-text-secondary);
+            margin-bottom: 4px;
+            font-size: 9.5pt;
+        }
+
+        .dcard ul {
+            margin: 6px 0 0 0;
+            padding-left: 16px;
+        }
+
+        .dcard li {
+            color: var(--dark-text-secondary);
+            margin-bottom: 3px;
+            font-size: 9.5pt;
+        }
+
+        /* lcard — карточка с акцентной полосой слева (на тёмном) */
+        .lcard {
+            background: var(--dark-card);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 10px 10px 0;
+            padding: 16px 18px;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        .lcard h4 {
+            color: var(--dark-text);
+            margin: 0 0 6px 0;
+            font-size: 11pt;
+        }
+
+        .lcard p {
+            color: var(--dark-text-secondary);
+            margin-bottom: 4px;
+            font-size: 9.5pt;
+        }
+
+        .lcard ul {
+            margin: 0;
+            padding-left: 16px;
+        }
+
+        .lcard li {
+            color: var(--dark-text-secondary);
+            margin-bottom: 3px;
+            font-size: 9.5pt;
+        }
+
+        /* Тёмный lead */
+        .page.dark .lead {
+            background: var(--dark-card);
+            border-left-color: var(--primary);
+            color: var(--dark-text-secondary);
+        }
+
+        /* Тёмный highlight */
+        .page.dark .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, #2ab82a 100%);
+        }
+
+        .page.dark .highlight p {
+            color: #fff;
+        }
+
+        /* Тёмная quote */
+        .page.dark .quote {
+            color: var(--dark-text-secondary);
+            border-left-color: var(--primary);
+        }
+
+        /* Тёмный stage */
+        .page.dark .stage {
+            background: var(--dark-card);
+            border-color: var(--dark-card-border);
+            border-left-color: var(--primary);
+        }
+
+        .page.dark .stage h3 {
+            color: var(--dark-text);
+        }
+
+        /* Тёмная card */
+        .page.dark .card {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-card-border);
+            border-radius: 12px;
+        }
+
+        /* Секция с номером (для тёмных страниц) */
+        .section-number {
+            font-size: 22pt;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 16pt;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 18px;
+        }
+
+        /* Бейдж на тёмных страницах */
+        .dark-badge {
+            display: inline-block;
+            font-size: 7.5pt;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            background: rgba(50, 205, 50, 0.1);
+            border-radius: 20px;
+            padding: 5px 14px;
+            margin-bottom: 16px;
+        }
+
+        /* Дорожная карта */
+        .roadmap-item {
+            background: var(--dark-card);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 10px 10px 0;
+            padding: 14px 16px;
+            margin: 10px 0;
+            page-break-inside: avoid;
+        }
+
+        .roadmap-period {
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .roadmap-title {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 4px;
+        }
+
+        .roadmap-desc {
+            font-size: 9pt;
+            color: var(--dark-text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Завершающая страница */
+        .closing-body {
+            padding: 35mm 25mm;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(297mm - 25mm);
+            text-align: center;
+        }
+
+        .closing-logo {
+            font-family: 'Montserrat', 'Inter', 'Segoe UI', system-ui, sans-serif;
+            font-size: 16pt;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--primary);
+            margin-bottom: 40px;
+        }
+
+        .closing-title {
+            font-size: 22pt;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 12px;
+        }
+
+        .closing-subtitle {
+            font-size: 11pt;
+            color: var(--dark-text-secondary);
+            margin-bottom: 40px;
+            max-width: 70%;
+        }
+
+        .closing-contacts {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-card-border);
+            border-radius: 12px;
+            padding: 24px 36px;
+            text-align: center;
+        }
+
+        .closing-contacts p {
+            margin-bottom: 4px;
+            font-size: 10pt;
+            color: var(--dark-text-secondary);
+        }
+
+        .closing-contacts strong {
+            color: var(--dark-text);
+        }
+
+        .closing-contacts .contact-name {
+            font-size: 12pt;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 10px;
+        }
+
+        .closing-cta {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 10pt;
+            padding: 10px 28px;
+            border-radius: 8px;
+            margin-top: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== УТИЛИТЫ ===== */
+        .no-break {
+            page-break-inside: avoid;
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        .note {
+            font-size: 8.5pt;
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 6px;
+        }
+
+        /* ===== ПЕЧАТЬ ===== */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== СТРАНИЦА 1: ТИТУЛЬНАЯ (тёмная) ==================== -->
+<div class="cover">
+    <div class="cover-accent"></div>
+    <div class="cover-body">
+        <!-- СТИЛЬ: логотип текстом — бренд-шрифт Montserrat -->
+        <div class="cover-logo">LIME</div>
+
+        <div class="cover-badge">Тип документа</div>
+
+        <h1 class="cover-title">Заголовок<br>документа</h1>
+        <p class="cover-subtitle">Подзаголовок: описание сути предложения в одно-два предложения</p>
+        <div class="cover-divider"></div>
+
+        <div class="cover-areas">
+            <div class="cover-area">
+                <span class="cover-area-arrow">&rarr;</span>
+                <span>Направление 1</span>
+            </div>
+            <div class="cover-area">
+                <span class="cover-area-arrow">&rarr;</span>
+                <span>Направление 2</span>
+            </div>
+            <div class="cover-area">
+                <span class="cover-area-arrow">&rarr;</span>
+                <span>Направление 3</span>
+            </div>
+        </div>
+
+        <div class="cover-info-cards">
+            <div class="cover-info-card">
+                <div class="cover-info-label">Заказчик</div>
+                <div class="cover-info-value">Название компании</div>
+            </div>
+            <div class="cover-info-card">
+                <div class="cover-info-label">Исполнитель</div>
+                <div class="cover-info-value">ООО &laquo;Лайм&raquo;</div>
+            </div>
+            <div class="cover-info-card">
+                <div class="cover-info-label">Дата</div>
+                <div class="cover-info-value">ДД.ММ.ГГГГ</div>
+            </div>
+        </div>
+    </div>
+    <div class="cover-footer">
+        <span>LIME <span class="cover-footer-dot">&middot;</span> lime360.ru</span>
+        <span>Конфиденциально</span>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 2: КОНТЕНТ (светлая) ==================== -->
+<div class="page">
+    <div class="page-body">
+        <p class="lead">Вводный текст, который задаёт контекст и показывает понимание ситуации клиента. 2-3 предложения.</p>
+
+        <h2>Раздел 1: Описание ситуации</h2>
+
+        <p>Обычный текст абзаца. Большая часть документа — это обычные абзацы без блоков.</p>
+
+        <p>Ещё один абзац. Списки также без блоков:</p>
+        <ul>
+            <li>Пункт списка</li>
+            <li>Ещё пункт</li>
+            <li>И ещё</li>
+        </ul>
+
+        <h2>Раздел 2: Таблица</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Колонка 1</th>
+                    <th>Колонка 2</th>
+                    <th>Колонка 3</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Данные</td>
+                    <td>Данные</td>
+                    <td>Данные</td>
+                </tr>
+                <tr>
+                    <td>Данные</td>
+                    <td>Данные</td>
+                    <td>Данные</td>
+                </tr>
+                <tr class="total">
+                    <td><strong>ИТОГО</strong></td>
+                    <td></td>
+                    <td class="right"><strong>Значение</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Раздел 3: Этапы работ</h2>
+
+        <div class="stage no-break">
+            <h3>Этап 1 — Название этапа</h3>
+            <ul>
+                <li>Задача 1</li>
+                <li>Задача 2</li>
+                <li>Задача 3</li>
+            </ul>
+        </div>
+
+        <div class="stage no-break">
+            <h3>Этап 2 — Название этапа</h3>
+            <ul>
+                <li>Задача 1</li>
+                <li>Задача 2</li>
+            </ul>
+        </div>
+    </div>
+    <div class="page-footer">
+        <div>LIME <span class="page-footer-dot">&middot;</span> Тип документа</div>
+        <div>2</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 3: КОНТЕНТ (светлая) ==================== -->
+<div class="page">
+    <div class="page-body">
+        <div class="card no-break">
+            <h3>Карточка с информацией</h3>
+            <p>Выделенный блок информации на светлом фоне.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Левая колонка</h3>
+                <p>Текст левой колонки</p>
+            </div>
+            <div class="card">
+                <h3>Правая колонка</h3>
+                <p>Текст правой колонки</p>
+            </div>
+        </div>
+
+        <blockquote class="quote">
+            Цитата или выделенный текст, оформленный с вертикальной линией слева.
+        </blockquote>
+
+        <h2>Стоимость</h2>
+
+        <div class="highlight no-break">
+            <p><strong>Стоимость: X XXX XXX рублей</strong></p>
+            <p>Дополнительная информация об условиях</p>
+        </div>
+    </div>
+    <div class="page-footer">
+        <div>LIME <span class="page-footer-dot">&middot;</span> Тип документа</div>
+        <div>3</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 4: ТЁМНАЯ ТЕМАТИЧЕСКАЯ ==================== -->
+<!--
+    Используй .page.dark для:
+    — обзорных страниц по отдельным темам
+    — пояснений и ключевых выводов
+    — технологических преимуществ
+    Карточки: .dcard (с рамкой) или .lcard (с полосой слева)
+-->
+<div class="page dark">
+    <div class="page-body">
+        <div class="dark-badge">Тематическая страница</div>
+        <div class="section-title">Название раздела</div>
+
+        <p style="font-size: 11pt; margin-bottom: 20px;">
+            Вводный текст тематической страницы. Описывает суть раздела в 2-3 предложения.
+        </p>
+
+        <div class="grid-2">
+            <div class="dcard">
+                <h4>Карточка 1</h4>
+                <p>Описание первого пункта. Полупрозрачный фон с зелёной рамкой — как на лендинге.</p>
+            </div>
+            <div class="dcard">
+                <h4>Карточка 2</h4>
+                <p>Описание второго пункта. Скруглённые углы, тонкая рамка.</p>
+            </div>
+            <div class="dcard">
+                <h4>Карточка 3</h4>
+                <p>Описание третьего пункта. Белый текст заголовка, приглушённый — описание.</p>
+            </div>
+            <div class="dcard">
+                <h4>Карточка 4</h4>
+                <p>Описание четвёртого пункта. Сетка 2×2 хорошо работает для обзоров.</p>
+            </div>
+        </div>
+
+        <div class="highlight no-break" style="margin-top: 20px;">
+            <p><strong>Ключевой вывод или акцентная фраза на этой странице.</strong></p>
+            <p>Дополнительная строка при необходимости.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+        <div>LIME <span class="page-footer-dot">&middot;</span> Тип документа</div>
+        <div>4</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 5: ДОРОЖНАЯ КАРТА (тёмная) ==================== -->
+<div class="page dark">
+    <div class="page-body">
+        <div class="section-number">01</div>
+        <div class="section-title">Дорожная карта</div>
+
+        <div class="roadmap-item">
+            <div class="roadmap-period">Неделя 1-2</div>
+            <div class="roadmap-title">Название этапа</div>
+            <div class="roadmap-desc">Описание работ на этом этапе. Что будет сделано и какой результат ожидается.</div>
+        </div>
+
+        <div class="roadmap-item">
+            <div class="roadmap-period">Месяц 1</div>
+            <div class="roadmap-title">Название этапа</div>
+            <div class="roadmap-desc">Описание работ на этом этапе. Промежуточные результаты и чекпоинты.</div>
+        </div>
+
+        <div class="roadmap-item">
+            <div class="roadmap-period">Месяц 2-3</div>
+            <div class="roadmap-title">Название этапа</div>
+            <div class="roadmap-desc">Описание работ на этом этапе. Финальные результаты и передача.</div>
+        </div>
+
+        <h3 style="margin-top: 24px; color: var(--dark-text);">Карточки с полосой (lcard)</h3>
+
+        <div class="lcard no-break">
+            <h4>Блок с акцентной полосой</h4>
+            <p>Используется для этапов, направлений, ключевых блоков. Зелёная полоса слева.</p>
+        </div>
+
+        <div class="lcard no-break">
+            <h4>Ещё один блок</h4>
+            <ul>
+                <li>Пункт списка</li>
+                <li>Пункт списка</li>
+                <li>Пункт списка</li>
+            </ul>
+        </div>
+    </div>
+    <div class="page-footer">
+        <div>LIME <span class="page-footer-dot">&middot;</span> Тип документа</div>
+        <div>5</div>
+    </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 6: ЗАВЕРШАЮЩАЯ (тёмная, с градиентом) ==================== -->
+<div class="page dark closing">
+    <div class="closing-body">
+        <div class="closing-logo">LIME</div>
+        <div class="closing-title">Готовы начать?</div>
+        <p class="closing-subtitle">Первая встреча — 30-60 минут. Разберём ваш проект и покажем, как можем помочь.</p>
+
+        <div class="closing-contacts">
+            <p class="contact-name">ФИО контактного лица</p>
+            <p><strong>Телефон:</strong> +7-XXX-XXX-XX-XX</p>
+            <p><strong>Email:</strong> email@lime360.ru</p>
+            <p style="margin-top: 8px; color: var(--dark-text-muted); font-size: 9pt;">ООО &laquo;Лайм&raquo; &middot; lime360.ru</p>
+        </div>
+    </div>
+    <div class="page-footer">
+        <div>LIME <span class="page-footer-dot">&middot;</span> lime360.ru</div>
+        <div>6</div>
+    </div>
+</div>
+
+</body>
+</html>

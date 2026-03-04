@@ -5,8 +5,16 @@ Documents/
 node_modules/
 package-lock.json
 
+# Python
+__pycache__/
+*.pyc
+
+# Claude Code (личные настройки)
+.claude/settings.local.json
+
 # OS
 .DS_Store
 
 # Logs
 logs/
+.playwright-mcp/
